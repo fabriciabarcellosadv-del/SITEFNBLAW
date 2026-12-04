@@ -293,6 +293,19 @@
     .pubs-featured.single .pub-cover { flex: 0 0 52%; aspect-ratio: auto; min-height: 340px; }
     .pubs-featured.single .pub-body { padding: 2.5rem 2.5rem 2.25rem; justify-content: center; }
   }
+  /* três publicações: lado a lado em telas largas; em telas médias, a mais recente na horizontal e as outras duas embaixo */
+  @media (min-width: 1100px) {
+    .pubs-featured.three { grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+    .pubs-featured.three .pub-body { padding: 1.5rem 1.5rem 1.6rem; }
+    .pubs-featured.three .pub-title { font-size: 1.25rem; }
+    .pubs-featured.three .pub-excerpt { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  }
+  @media (min-width: 860px) and (max-width: 1099px) {
+    .pubs-featured.three > :first-child { grid-column: 1 / -1; flex-direction: row; }
+    .pubs-featured.three > :first-child .pub-cover { flex: 0 0 52%; aspect-ratio: auto; min-height: 300px; }
+    .pubs-featured.three > :first-child .pub-body { justify-content: center; }
+    .pubs-featured.three > :not(:first-child) .pub-excerpt { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  }
   .pub-card { display: flex; flex-direction: column; text-align: left; width: 100%; background: var(--paper); border: none; border-radius: var(--radius); overflow: hidden; font-family: inherit; color: inherit; cursor: none; transition: transform .3s ease, box-shadow .3s ease; }
   .pub-card:hover { transform: translateY(-6px); box-shadow: 0 20px 44px rgba(36,28,25,.12); }
   .pub-cover { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--wine); }
@@ -919,7 +932,7 @@
     // ══════════════════════════════════════════════════════════════
     // ── PUBLICAÇÕES (artigos, notas e eventos) ──
     // Para publicar, acrescente um item na lista abaixo (a ordem não importa:
-    // o site ordena pela data, e as 2 mais recentes ficam em destaque).
+    // o site ordena pela data, e as 3 mais recentes ficam em destaque).
     //   id     → identificador único, sem espaços nem acentos (vira o link: fnblaw.com.br/#pub-meu-id)
     //   tipo   → 'Artigo', 'Nota' ou 'Evento' — ou mais de um: ['Artigo', 'Evento']
     //   data   → 'AAAA-MM-DD'
@@ -936,6 +949,25 @@
     };
 
     const PUBLICACOES = [
+      {
+        id: 'jucees-oab-registro-empresarial',
+        tipo: ['Nota', 'Evento'],
+        data: '2026-12-07',
+        titulo: 'Participação em iniciativa voltada ao aprimoramento do registro empresarial',
+        subtitulo: 'JUCEES e OAB-ES lançam, em 9 de dezembro, série de vídeos educativos sobre registro empresarial',
+        resumo: 'Nossa sócia-fundadora, Fabrícia Novaes Barcellos, na qualidade de membro representante das Comissões de Direito Empresarial e de Direito Societário da OAB-ES, participa do projeto de parceria com a Junta Comercial do Espírito Santo.',
+        capa: 'assets/publicacoes/jucees-oab-registro-empresarial.webp',
+        texto: `
+          <p>A Junta Comercial do Estado do Espírito Santo (JUCEES) e a Ordem dos Advogados do Brasil, Seccional Espírito Santo (OAB-ES), lançam um projeto de parceria para a produção de uma série de vídeos educativos sobre temas relevantes do registro empresarial, voltada especialmente à advocacia e aos demais usuários dos serviços registrais.</p>
+          <p>À frente da iniciativa, como representantes das Comissões de Direito Empresarial e de Direito Societário da OAB-ES, estão os advogados Fabrícia Novaes Barcellos, sócia-fundadora do FNB Advocacia, e Vander Santos Giuberti, sócio do Chisté e Giuberti Advogados. As primeiras gravações foram realizadas na segunda-feira, 30 de novembro, na Escola Superior de Advocacia (ESA), com a participação da procuradora-chefe da JUCEES, Mirian Sacramento, e da analista de registro Grazielli Demo.</p>
+          <p>Entre os temas já abordados estão a destinação das quotas do sócio falecido, a representação do espólio e a utilização de quotas ordinárias e preferenciais em sociedades limitadas. Outros conteúdos serão divulgados ao longo dos próximos meses.</p>
+          <p>A parceria aproxima a advocacia dos órgãos de registro e contribui para a segurança jurídica das operações societárias, tema que acompanhamos de perto por estar diretamente ligado aos serviços que integram o portfólio do FNB Advocacia.</p>
+          <h3>Lançamento</h3>
+          <p>O lançamento oficial do projeto de parceria acontece na <strong>quarta-feira, 9 de dezembro, às 10h, na Casa da OAB</strong> (Rua Aleixo Netto, 65, Santa Lúcia, Vitória), durante a última reunião ordinária da Comissão em 2026. Na ocasião, a procuradora-chefe da JUCEES, Mirian Sacramento, ministrará a palestra “Holding Patrimonial e os desafios no âmbito do registro empresarial”. O evento é aberto ao público.</p>
+          <p><a href="https://jucees.es.gov.br/jucees-e-oab-es-lancam-projeto-de-parceria-sobre-registro-empresarial" target="_blank" rel="noopener">Leia a matéria completa no site da JUCEES →</a></p>
+          <div class="pub-notes"><p>Divulgação oficial · FNB Advocacia</p></div>
+        `,
+      },
       {
         id: 'prova-digital-inteligencia-artificial',
         tipo: ['Artigo', 'Evento'],
@@ -1040,10 +1072,11 @@
         return m;
       }
 
-      // Destaques: as 2 mais recentes
+      // Destaques: as 3 mais recentes
       const featured = document.getElementById('pubsFeatured');
       featured.classList.toggle('single', pubs.length === 1);
-      pubs.slice(0, 2).forEach((p, i) => {
+      featured.classList.toggle('three', pubs.length >= 3);
+      pubs.slice(0, 3).forEach((p, i) => {
         const card = el('button', 'pub-card reveal'); card.type = 'button';
         card.style.setProperty('--d', (i * .1) + 's');
         card.appendChild(cover(p));
@@ -1071,7 +1104,7 @@
 
       // Painel "todas as publicações"
       document.getElementById('pubsCount').textContent = pubs.length;
-      if (pubs.length <= 2) document.getElementById('pubsAllBtn').hidden = true;
+      if (pubs.length <= 3) document.getElementById('pubsAllBtn').hidden = true;
       const listItems = document.getElementById('pubListItems');
       const filters = document.getElementById('pubFilters');
       const tipos = ['Todas', ...new Set(pubs.flatMap(tiposDe))];
@@ -1133,6 +1166,7 @@
           info.appendChild(el('p', 'pub-author-label', 'Escrito por'));
           info.appendChild(el('p', 'pub-author-name', a.nome));
           info.appendChild(el('p', 'pub-author-role', a.cargo));
+          if (p.revisao && AUTORES[p.revisao]) info.appendChild(el('p', 'pub-author-role', 'Revisado por ' + AUTORES[p.revisao].nome));
           box.appendChild(info);
         }
         history.replaceState(null, '', '#pub-' + p.id);
